@@ -2,84 +2,78 @@
 
 **Research with context. Decide with care.**
 
-CapitalCompass is a Python investment research assistant with local or remote
-AI models, market-data tools, opt-in web search and optional read-only portfolio
-context through Plaid. Its chat-first workspace includes persistent history,
-research settings, execution activity and a Stop control.
+CapitalCompass is an open-source Python personal-finance research agent with a
+local web UI and CLI. This repository hosts its static landing page, not the
+application or a hosted investment service.
 
-**This is the public landing-page repository, not the application source or a
-hosted investment service. The application source remains private.**
+- [Visit the website](https://limingchen-restart.github.io/capital-compass-public/)
+- [Browse the public application source](https://github.com/limingchen-restart/capital-compass)
+- [Follow the Windows setup guide](https://github.com/limingchen-restart/capital-compass#run-on-windows)
+- [Explore the architecture](https://github.com/limingchen-restart/capital-compass/blob/main/ARCHITECTURE.md)
 
-## Request access
+The application source is now public under
+[Apache-2.0](https://github.com/limingchen-restart/capital-compass/blob/main/LICENSE).
+No access request, invitation or manual approval is needed to browse or clone it.
+This replaces the previous private-repository access-request process.
 
-[Open the access-request form](https://github.com/limingchen-restart/capital-compass-public/issues/new?template=access-request.yml)
-while signed in with the GitHub account you want invited.
+## Current application
 
-1. Choose your intended use and optionally add brief, non-sensitive context.
-2. The repository owner reviews the request manually. Approval is not guaranteed.
-3. If approved, accept the GitHub invitation before opening the
-   [private CapitalCompass repository](https://github.com/limingchen-restart/capital-compass).
+- Local, tool-capable Ollama models, with model changes between messages.
+  Remote inference is currently disabled; external research tools can still
+  contact network services.
+- Six progressively loaded skills for financial profiles, portfolio analysis,
+  investment research, buy/sell decision support, retirement planning and news.
+- Yahoo Finance research, SEC filings/company facts, FRED indicators and optional
+  Tavily search, with cited evidence, assumptions, risks and data dates.
+- Confirmed, dated manual financial records through a JSON editor, plus optional
+  read-only Plaid holdings. Manual and broker records are not automatically merged.
+- Deterministic calculations for allocation, gains, retirement scenarios,
+  illustrative US capital-gains estimates, valuation and performance.
+- Exact-call approval or denial for protected tools, optional per-message source
+  preapproval, live SSE execution updates, Stop, and recoverable checkpoints.
+- Encrypted sensitive stored fields, OS credential storage, a separate financial
+  decision journal and opt-in monitoring.
 
-**Requests and comments are public.** Your GitHub account identifies the requester;
-no email address is needed. Do not post credentials, account numbers, holdings,
-tax records or other private personal information.
+The [application README](https://github.com/limingchen-restart/capital-compass#readme)
+is the detailed setup and capability reference. Python 3.12 or newer is required.
 
-GitHub usually returns **404** for a private repository if you do not have access.
-This public request form does not change that behavior or automatically invite users.
+## Scope, privacy and financial risk
 
-## Scope and financial risk
+**No trades, money movement, tax filing or tax-document download workflow.**
+Suggestions and illustrative calculations are research aids, not orders,
+suitability determinations, professional financial/legal/tax advice or guarantees.
+AI output and market data may be inaccurate, incomplete or outdated. Investing
+involves risk of loss.
 
-The application currently supports research only. **No trades are executed.**
-Trading and tax-document downloads/summaries are planned, not available, and
-require additional permissions, safeguards and legal review.
+Model licenses, provider credentials, broker permissions and market-data rights
+remain separate from the project license. Read the application's
+[financial-risk notice](https://github.com/limingchen-restart/capital-compass/blob/main/src/capital_compass/static/FINANCIAL_RISK_NOTICE.md)
+and [privacy notice](https://github.com/limingchen-restart/capital-compass/blob/main/src/capital_compass/static/PRIVACY_NOTICE.md).
+Deleting a chat does not delete separate financial records or journal entries.
+Do not post credentials, account numbers, holdings, tax records or other private
+personal information in public issues or pull requests.
 
-AI output and market data may be inaccurate, incomplete or outdated. Research
-suggestions are not orders, suitability determinations, professional financial/
-legal/tax advice or guarantees. Investing involves risk of loss.
+## Contributing
 
-Local inference is not necessarily offline: research, broker and authentication
-tools may contact external providers. Model licenses, provider credentials,
-data-use rights and financial/regulatory obligations remain separate from
-repository access. Approved users should review the application's financial-risk
-and privacy notices before use.
+For application changes, fork or create a feature branch in the
+[application repository](https://github.com/limingchen-restart/capital-compass),
+then open a pull request targeting `main`. For website changes, use a feature
+branch and pull request in this repository. No access-request form is needed.
 
-## Publish the landing page
+## Publishing
 
-This repository contains only a static page and a public GitHub issue form.
-There is no build step, JavaScript, external font, analytics script or signup
-backend. Following the request link takes visitors to GitHub; its privacy
-practices apply there.
+The site is plain HTML/CSS in [index.html](index.html), with no build step,
+JavaScript, external fonts, analytics or signup backend.
 
-Run these commands in PowerShell after reviewing the files:
-
-```powershell
-Set-Location "C:\Code\capital-compass-public"
-
-git add -- README.md index.html .github\ISSUE_TEMPLATE
-git diff --cached --stat
-git commit -m "Add CapitalCompass landing page and access-request form" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
-git push -u origin main
-```
-
-Then, in **capital-compass-public**:
-
-1. Ensure **Issues** is enabled under **Settings > General > Features**.
-2. Open **Settings > Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Choose **main**, **/(root)** and **Save**.
-5. Wait for GitHub's deployment, then check:
-   https://limingchen-restart.github.io/capital-compass-public/
-6. Test the access-request button while signed in and confirm the issue form opens.
-
-The README also serves as a landing page on GitHub before Pages is enabled.
-Publish only this repository's landing-page files; do not copy the private
-application, chat databases, credentials or financial data into it.
+GitHub Pages is published from `main`, `/(root)` under **Settings > Pages >
+Build and deployment > Deploy from a branch**. Merge a reviewed website PR into
+`main`, then check the Pages deployment and the live site. Publish only website
+files; never copy chat databases, credentials or financial records into this
+repository.
 
 ### Local preview
 
-This previews only the static landing page using Python's built-in file server.
-It does not start the CapitalCompass application or require its dependencies.
-Use port 8001 to avoid conflicting with an application running on port 8000:
+This serves only the static website, not the CapitalCompass application:
 
 ```powershell
 Set-Location "C:\Code\capital-compass-public"
@@ -87,20 +81,5 @@ python -m http.server 8001 --bind 127.0.0.1
 ```
 
 Open http://127.0.0.1:8001/ and stop the server with Ctrl+C when finished.
-If that port is also unavailable, choose another, such as 8765, and use the
-matching port in your browser URL. Do not stop another application just to
-preview the page. Once published, GitHub Pages hosts it without a local server.
-
-## Maintainer: reviewing access requests
-
-Review the issue author's GitHub account and stated purpose. To approve, open
-the **private** repository's **Settings > Collaborators** (or its current access
-management page), invite that account, and ask them to accept the GitHub
-invitation. Close the request after resolution. Do not post private account
-details or secrets in public comments.
-
-Do not automatically grant access based on form submissions. A personal private
-repository's collaborator access generally includes write permission; it is
-not read-only merely because the application is read-only. If you need a Read
-role for invited users, consider an organization-owned private repository and
-its role-based access controls.
+Choose another unused port if necessary; do not stop another application to
+preview this page. GitHub Pages serves the published site without a local server.

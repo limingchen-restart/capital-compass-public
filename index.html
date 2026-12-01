@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="CapitalCompass is a Python investment research assistant with local and remote AI models. Learn about the project and request access to its private source repository.">
+    <meta name="description" content="CapitalCompass is an open-source Python personal-finance research agent with local Ollama models, evidence-backed tools, financial calculations and user-controlled data access. Explore the source and run it locally.">
     <meta name="color-scheme" content="light">
     <title>CapitalCompass | Research with context</title>
     <style>
@@ -141,42 +141,42 @@
         <div class="brand"><span class="mark" aria-hidden="true">CC</span>CapitalCompass</div>
         <nav aria-label="Main navigation">
           <a href="#project">The project</a>
-          <a href="#access">Request access</a>
+          <a href="#access">Get started</a>
           <a href="#questions">Questions</a>
         </nav>
       </header>
       <main id="main">
         <section class="hero" aria-labelledby="hero-title">
-          <p class="eyebrow">PYTHON RESEARCH ASSISTANT / PRIVATE SOURCE</p>
+          <p class="eyebrow">OPEN SOURCE / PYTHON PERSONAL-FINANCE AGENT</p>
           <h1 id="hero-title">Research with context.<br><span>Decide with care.</span></h1>
           <p class="lead">
-            CapitalCompass brings AI models, market research and optional portfolio
-            context into one chat-first workspace. Run it locally, explore the
-            evidence and stay in control.
+            CapitalCompass brings local AI models, market research, financial
+            calculations and optional portfolio context into one chat-first
+            workspace. Explore the public source, run it locally and stay in control.
           </p>
           <div class="actions">
-            <a class="button" href="https://github.com/limingchen-restart/capital-compass-public/issues/new?template=access-request.yml">Request repository access</a>
+            <a class="button" href="https://github.com/limingchen-restart/capital-compass">View source on GitHub</a>
             <a href="#project">Explore the project</a>
           </div>
-          <p class="fine">Access requests are public GitHub issues. Approval is manual, not guaranteed.</p>
+          <p class="fine">Public source under Apache-2.0. No access request or invitation required. Provider and model terms still apply.</p>
         </section>
         <section id="project" aria-labelledby="project-title">
           <h2 id="project-title">One workspace. Your research workflow.</h2>
           <div class="features">
             <article class="card">
               <span class="number">01 / MODELS</span>
-              <h3>Choose where AI runs</h3>
-              <p>Use local Ollama models or a remote OpenAI-compatible endpoint. Local inference does not make external research tools offline.</p>
+              <h3>Run AI locally</h3>
+              <p>Use a tool-capable Ollama model and change models between messages. Remote inference is currently disabled. External research and broker tools may still use the network.</p>
             </article>
             <article class="card">
               <span class="number">02 / EVIDENCE</span>
               <h3>Research beyond a prompt</h3>
-              <p>Explore Yahoo Finance research data and opt-in web search. Follow evidence and check source dates, subject to provider terms.</p>
+              <p>Load financial research skills for Yahoo Finance data, SEC filings, FRED indicators and optional Tavily search. Review cited evidence, assumptions, risks and data dates, subject to provider terms.</p>
             </article>
             <article class="card">
               <span class="number">03 / CONTEXT</span>
               <h3>Bring your portfolio into view</h3>
-              <p>Optional Plaid-based holdings integration provides read-only context. Broker features require your own credentials and appropriate provider permissions.</p>
+              <p>Save dated manual profiles, goals and holding lots, or optionally connect read-only Plaid holdings. Manual and broker records stay separate. Broker features require your own credentials and provider permissions.</p>
             </article>
           </div>
         </section>
@@ -184,58 +184,75 @@
           <h2 id="control-title">Built for research, with you in control.</h2>
           <p>
             A Python, single-user application with local conversation history,
-            configurable research settings, execution activity and a Stop control.
-            You decide whether to include portfolio context or use web search.
+            configurable research settings, live execution updates and a Stop
+            control. Protected tools pause for approval of the exact call; approve
+            or deny it, or optionally preapprove a source for the whole message.
+            Saved execution checkpoints support recovery and resumable work.
             No trades are executed.
           </p>
           <p>
-            <strong>Planned, not available:</strong> user-authorized trading and
-            tax-document downloads and summaries. These require additional provider
-            permissions, safeguards and legal review before implementation.
+            Six skills cover financial profiles, portfolio analysis, investment
+            research, buy/sell decision support, retirement planning and financial
+            news. Deterministic tools calculate allocation, gains, retirement
+            scenarios and illustrative US capital-gains estimates. The Financial
+            workspace currently uses confirmed JSON records, not automatic bank
+            discovery or tax-document import.
+          </p>
+          <p>
+            Sensitive saved fields are encrypted, with keys and credentials in
+            supported OS credential storage. A decision journal and opt-in
+            monitoring retain separate financial records. Local inference is not
+            offline research, and deleting a chat does not delete those records.
+            <a href="https://github.com/limingchen-restart/capital-compass/blob/main/src/capital_compass/static/PRIVACY_NOTICE.md">Read the privacy notice</a>.
+          </p>
+          <p>
+            <strong>Not available:</strong> trading, money movement, tax filing or
+            tax-document downloads. Calculations and model suggestions are research
+            aids, not professional financial or tax advice.
           </p>
         </section>
         <section id="access" class="access" aria-labelledby="access-title">
-          <h2 id="access-title">Request access to the private repository.</h2>
+          <h2 id="access-title">Public source. Start exploring.</h2>
           <p>
-            This public repository hosts project information only. The application
-            source remains in the private CapitalCompass repository. Access is
-            reviewed by its owner.
+            The CapitalCompass application source is now public under Apache-2.0.
+            Browse or clone it without requesting access. This site is project
+            information, not a hosted application or financial service.
           </p>
           <ol>
-            <li><strong>Sign in to GitHub</strong> with the account you want to use.</li>
-            <li><strong>Submit an access request</strong> using the form below. Choose your intended use and add optional, non-sensitive context.</li>
-            <li><strong>Wait for review.</strong> If approved, the owner sends a GitHub repository invitation. Accept it to gain access.</li>
+            <li><strong>Explore or clone the source.</strong> Review the README, architecture, license and financial-risk notice.</li>
+            <li><strong>Run it locally.</strong> Follow the Windows setup guide with Python 3.12 or newer, install the application and open its loopback web UI.</li>
+            <li><strong>Configure your tools.</strong> Choose a local Ollama model in Settings. Add provider credentials only for the optional services you need, and approve protected tool calls before they run.</li>
           </ol>
           <div class="actions">
-            <a class="button" href="https://github.com/limingchen-restart/capital-compass-public/issues/new?template=access-request.yml">Open access-request form</a>
-            <a href="https://github.com/limingchen-restart/capital-compass">Already invited? Open CapitalCompass</a>
+            <a class="button" href="https://github.com/limingchen-restart/capital-compass#run-on-windows">Read the setup guide</a>
+            <a href="https://github.com/limingchen-restart/capital-compass/blob/main/ARCHITECTURE.md">Explore the architecture</a>
           </div>
           <p class="privacy-warning">
-            <strong>Public request, not a private support channel.</strong>
-            Your GitHub username, request and comments are visible to others.
+            <strong>Contribute through a pull request.</strong> Fork the repository
+            or create a feature branch if you have write access, then open a PR
+            targeting <code>main</code>. GitHub issues and PRs are public.
             Do not include passwords, API keys, account numbers, holdings, tax
             documents, email addresses or other private personal information.
-            The form does not grant access automatically.
           </p>
         </section>
         <section id="questions" class="section" aria-labelledby="questions-title">
-          <h2 id="questions-title">Before you request access</h2>
+          <h2 id="questions-title">Before you get started</h2>
           <div class="faq">
             <article>
-              <h3>Why does the private link show 404?</h3>
-              <p>GitHub normally hides private repositories from people without access. Submit a request here rather than expecting a permission page at that link.</p>
+              <h3>Do I need an invitation?</h3>
+              <p>No. The application repository is public. You can browse, clone or fork it directly. The Apache-2.0 license covers project code, not third-party data or model licenses.</p>
             </article>
             <article>
               <h3>Is this a hosted investment service?</h3>
-              <p>No. This is a project landing page. Approved access provides repository access, not a hosted account, broker subscription or financial-adviser relationship.</p>
+              <p>No. This is a static project landing page. Run the single-user application on your own computer; viewing the source does not provide a hosted account, broker subscription or financial-adviser relationship.</p>
             </article>
             <article>
               <h3>Can the app place trades?</h3>
               <p>No. The current application is read-only. Research suggestions are not orders, suitability determinations or guarantees of returns.</p>
             </article>
             <article>
-              <h3>Does access include market-data rights?</h3>
-              <p>No. Model licenses, broker permissions, search terms and market-data rights remain separate. Review the project's financial-risk and privacy notices before using the app.</p>
+              <h3>Does open source include market-data rights?</h3>
+              <p>No. Model licenses, broker permissions, search terms and market-data rights remain separate. Review the project's <a href="https://github.com/limingchen-restart/capital-compass/blob/main/src/capital_compass/static/FINANCIAL_RISK_NOTICE.md">financial-risk</a> and <a href="https://github.com/limingchen-restart/capital-compass/blob/main/src/capital_compass/static/PRIVACY_NOTICE.md">privacy notices</a> before using the app.</p>
             </article>
           </div>
         </section>
@@ -246,8 +263,10 @@
           financial, legal or tax advice. AI and market data can be wrong or outdated.
           Investing involves risk of loss. Verify information independently.
         </p>
-        <a href="https://github.com/limingchen-restart/capital-compass-public">Public project repository</a>
-        <a href="https://github.com/limingchen-restart/capital-compass-public/issues/new?template=access-request.yml">Request access</a>
+        <a href="https://github.com/limingchen-restart/capital-compass">Application source</a>
+        <a href="https://github.com/limingchen-restart/capital-compass/blob/main/LICENSE">Apache-2.0 license</a>
+        <a href="https://github.com/limingchen-restart/capital-compass/issues">Report an issue</a>
+        <a href="https://github.com/limingchen-restart/capital-compass-public">Website source</a>
       </footer>
     </div>
   </body>
